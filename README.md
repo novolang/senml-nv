@@ -54,12 +54,12 @@ use senmlpack
 fn main() [io]
     var p = senmlpack.pack()
     // Every name below is joined to this base name.
-    let _ = senmlpack.set_base_name(var p, "urn:dev:ow:10e2073a01080063:")
+    senmlpack.set_base_name(var p, "urn:dev:ow:10e2073a01080063:")
     let t = senmlpack.add(var p, "temp")
-    let _ = senmlpack.set_unit(var p, t, "Cel")
+    senmlpack.set_unit(var p, t, "Cel")
     senmlpack.set_value(var p, t, 23.1)
     let h = senmlpack.add(var p, "humidity")
-    let _ = senmlpack.set_unit(var p, h, "%RH")
+    senmlpack.set_unit(var p, h, "%RH")
     senmlpack.set_value(var p, h, 48.5)
 
     var out: senmlpack.SenmlBuf = Vec.new()
