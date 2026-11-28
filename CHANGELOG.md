@@ -10,6 +10,7 @@ with the pre-1.0 rule that a breaking change bumps the MINOR number.
 ### Changed
 
 - The README program calls `set_base_name` and `set_unit` without a binding.  No signature of the package changed.
+- Each function of `senmllist`, the module `host_modules` names, carries `@tier(app)`, the JSON helpers, the error text and the list-building parsers included.  A project at the embedded tier that holds the package builds, and the fixed-capacity pack for a microcontroller stays at the embedded tier.  No signature of the package changed.
 
 ## 0.1.0
 
