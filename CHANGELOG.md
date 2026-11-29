@@ -5,6 +5,13 @@ All notable changes to senml-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- A half-precision and a single-precision float are read with `float.from_bits16` and `float.from_bits32`, after the package's own refusal of an infinity and a not-a-number.  The private `pow2` and the arithmetic of `half_value` and `single_value` are gone.  The device image of the embedded probe is 188 bytes smaller.  No signature of the package changed.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.1
 
 ### Changed

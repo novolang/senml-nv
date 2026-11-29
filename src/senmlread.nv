@@ -191,21 +191,6 @@ fn skip_item(var buf: SenmlBuf, var c: SenmlCur) []
     if stack.len() > 0
         fail(var c, SENML_READ_TRUNCATED)
 
-// Two to the power `k`, for `k` from -160 to 160.
-@tier(embedded)
-@no_alloc
-fn pow2(k: Int) -> Float []
-    var r = 1.0
-    var n = k
-    if k < 0
-        n = 0 - k
-    for _i in 0..n
-        if k < 0
-            r = r * 0.5
-        else
-            r = r * 2.0
-    r
-
 // Ten to the power `k`, for `k` from 0 to 22, which a double holds exactly.
 @tier(embedded)
 @no_alloc
@@ -215,41 +200,25 @@ fn pow10(k: Int) -> Float []
         r = r * 10.0
     r
 
-// The value of a half-precision float given its 16 bits.
+// The value of a half-precision float given its 16 bits; an infinity or
+// a not-a-number is out of range.
 @tier(embedded)
 @no_alloc
 fn half_value(h: Int, var c: SenmlCur) -> Float []
-    let e = (h >> 10) & 31
-    let m = h & 1023
-    if e == 31
+    if ((h >> 10) & 31) == 31
         fail(var c, SENML_READ_RANGE)
         return 0.0
-    var v = 0.0
-    if e == 0
-        v = m as Float * pow2(-24)
-    else
-        v = (1024 + m) as Float * pow2(e - 25)
-    if (h >> 15) == 1
-        return 0.0 - v
-    v
+    float.from_bits16(h)
 
-// The value of a single-precision float given its 32 bits.
+// The value of a single-precision float given its 32 bits; an infinity
+// or a not-a-number is out of range.
 @tier(embedded)
 @no_alloc
 fn single_value(s: Int, var c: SenmlCur) -> Float []
-    let e = (s >> 23) & 255
-    let m = s & 8388607
-    if e == 255
+    if ((s >> 23) & 255) == 255
         fail(var c, SENML_READ_RANGE)
         return 0.0
-    var v = 0.0
-    if e == 0
-        v = m as Float * pow2(-149)
-    else
-        v = (8388608 + m) as Float * pow2(e - 150)
-    if (s >> 31) == 1
-        return 0.0 - v
-    v
+    float.from_bits32(s)
 
 // Read an integer, major type 0 or 1.
 @tier(embedded)

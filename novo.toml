@@ -1,6 +1,6 @@
 [package]
 name        = "senml-nv"
-version     = "0.1.1"
+version     = "0.1.2"
 description = "SenML for novo-lang, RFC 8428: a sensor reading as a record, a pack of records with base name, time, unit and value, and the resolution of section 4.6, in JSON and in CBOR. A fixed-capacity pack for a microcontroller that writes both forms into a caller's buffer and reads CBOR back with no allocation, and a list form for a host that reads and writes JSON through the standard library and CBOR through cbor-nv."
 license     = "Apache-2.0"
 stability   = "experimental"
@@ -27,7 +27,7 @@ category    = "data"
 tags        = ["senml", "rfc8428", "iot", "sensor", "json", "cbor", "measurement", "embedded", "no-alloc"]
 repository  = "https://github.com/novolang/senml-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.23.0"
+novo        = ">= 0.26.3"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.
